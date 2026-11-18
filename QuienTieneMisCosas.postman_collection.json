@@ -1,0 +1,670 @@
+{
+  "info": {
+    "name": "¿Quién tiene mis cosas? - API REST",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/api"
+    },
+    {
+      "key": "id",
+      "value": "1"
+    },
+    {
+      "key": "usuarioId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Health (estado de la API)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "health"
+          ]
+        }
+      }
+    },
+    {
+      "name": "2. POST - Crear préstamo (con foto)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/prestamos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "prestamos"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"objeto\": \"Calculadora científica\",\n  \"persona\": \"Carlos Pérez\",\n  \"telefono\": \"998 123 4567\",\n  \"devolucion\": \"2026-12-05T18:00:00Z\",\n  \"nota\": \"Con funda\",\n  \"fotoBase64\": \"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==\",\n  \"latitud\": 21.1619,\n  \"longitud\": -86.8515,\n  \"lugar\": \"Av. Tulum, Cancún\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('201 Created', () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.set('id', pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. GET - Listar todos",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/prestamos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "prestamos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "4. GET - Filtrar vencidos",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/prestamos?estado=vencidos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "prestamos"
+          ],
+          "query": [
+            {
+              "key": "estado",
+              "value": "vencidos"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "5. GET - Buscar por texto",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/prestamos?q=calc",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "prestamos"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "calc"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "6. GET - Obtener uno por id",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/prestamos/{{id}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "prestamos",
+            "{{id}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "7. PUT - Editar préstamo",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/prestamos/{{id}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "prestamos",
+            "{{id}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nota\": \"Con funda y manual\",\n  \"devolucion\": \"2026-12-08T18:00:00Z\",\n  \"latitud\": 21.14,\n  \"longitud\": -86.82,\n  \"lugar\": \"Zona Hotelera\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "8. POST - Subir foto de evidencia",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/prestamos/{{id}}/evidencias",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "prestamos",
+            "{{id}}",
+            "evidencias"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tipo\": \"entrega\",\n  \"fotoBase64\": \"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "9. PATCH - Marcar como devuelto",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/prestamos/{{id}}/devolver",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "prestamos",
+            "{{id}}",
+            "devolver"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fotoBase64\": \"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "10. GET - Personas (usuarios)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/usuarios",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "usuarios"
+          ]
+        }
+      }
+    },
+    {
+      "name": "11. POST - Error: falta el objeto (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/prestamos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "prestamos"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"persona\": \"Ana\",\n  \"telefono\": \"123456789\",\n  \"devolucion\": \"2026-12-05T18:00:00Z\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "12. DELETE - Eliminar préstamo",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/prestamos/{{id}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "prestamos",
+            "{{id}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "13. GET - Error: id inexistente (404)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/prestamos/99999",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "prestamos",
+            "99999"
+          ]
+        }
+      }
+    },
+    {
+      "name": "14. POST - Error: latitud fuera de rango (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/prestamos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "prestamos"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"objeto\": \"X\",\n  \"persona\": \"Ana\",\n  \"telefono\": \"123456789\",\n  \"devolucion\": \"2026-12-05T18:00:00Z\",\n  \"latitud\": 123,\n  \"longitud\": -86\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "15. POST - Registrar persona",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/usuarios",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "usuarios"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Grecia Pérez López\",\n  \"telefono\": \"998 111 2233\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('201 Created', () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.set('usuarioId', pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "16. GET - Buscar personas (nombre y apellido)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/usuarios?q=grecia per",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "usuarios"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "grecia per"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "17. GET - Personas más frecuentes",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/usuarios?orden=frecuentes&limite=7",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "usuarios"
+          ],
+          "query": [
+            {
+              "key": "orden",
+              "value": "frecuentes"
+            },
+            {
+              "key": "limite",
+              "value": "7"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "18. POST - Prestar a una persona guardada",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/prestamos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "prestamos"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"objeto\": \"Calculadora\",\n  \"usuarioId\": \"{{usuarioId}}\",\n  \"devolucion\": \"2026-12-20T18:00:00Z\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "19. GET - Préstamos de una persona",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/prestamos?usuarioId={{usuarioId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "prestamos"
+          ],
+          "query": [
+            {
+              "key": "usuarioId",
+              "value": "{{usuarioId}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "20. PUT - Editar persona",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/usuarios/{{usuarioId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "usuarios",
+            "{{usuarioId}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"telefono\": \"998 999 0000\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "21. POST - Error: persona duplicada (409)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/usuarios",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "usuarios"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Grecia Pérez López\",\n  \"telefono\": \"998 999 0000\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "22. DELETE - Error: persona con préstamos sin confirmar (409)",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/usuarios/{{usuarioId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "usuarios",
+            "{{usuarioId}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "23. DELETE - Eliminar persona junto con sus préstamos (forzar=1)",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/usuarios/{{usuarioId}}?forzar=1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "usuarios",
+            "{{usuarioId}}"
+          ],
+          "query": [
+            {
+              "key": "forzar",
+              "value": "1"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

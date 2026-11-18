@@ -1,0 +1,16 @@
+{
+  "name": "quien-tiene-mis-cosas-api",
+  "version": "1.0.0",
+  "description": "API REST (Node.js + Express + MySQL/XAMPP) de ¿Quién tiene mis cosas?",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "private": true,
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "mysql2": "^3.24.6"
+  }
+}
